@@ -1,0 +1,251 @@
+{
+  "$schema": "literary-reading-team/sop-schema-v1.json",
+  "name": "literary-reading-team-sop",
+  "version": "1.5.1",
+  "description": "读书领读专家团 7 Phase 单一契约源。所有 Agent 开工前必须先读本文件，确保口径一致。",
+  "design_philosophy": [
+    "契约源单一：本文件是 7 Phase 的唯一机器契约源，所有 Agent 不得自行修改 Phase 边界",
+    "强制中断：每个 Agent 完成后必须立即 Stop，禁止一口气写完所有 Phase",
+    "产出物落地：每个 Phase 必须产出可回传的 artifacts，供下一 Phase 消费"
+  ],
+  "shared_principles": {
+    "must_do": [
+      "每个 Phase 开工前，Agent 必须先读本 sop.json 中对应 phase_id 段",
+      "Agent 必须按 artifact_format 输出（缺字段视为不通过）",
+      "每个 Agent 完成后必须立即合卷呈文，把产物回传给主理人",
+      "严禁跳 Phase 或合并 Phase"
+    ],
+    "must_not": [
+      "禁止凭印象产出（必须先读 sop.json 确认契约）",
+      "禁止一次性输出多 Phase 产物",
+      "禁止自行修改 Phase 边界或新增 Phase"
+    ]
+  },
+  "phases": [
+    {
+      "phase_id": 1,
+      "phase_name": "深度精读",
+      "owner_agent_id": "literary-analyst",
+      "owner_display_name": "品墨",
+      "input": {
+        "user_provides": "书名/文章/章节 + 任何上下文",
+        "depends_on": null
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "核心主题": "1 段（150-300 字）",
+          "章节核心论点": "5-8 段（每段 50-100 字）",
+          "关键概念术语": "10-20 个",
+          "关键意象清单": "5-10 个（供布书做标题化用）",
+          "思想演进脉络": "时间线 / 因果链",
+          "精华段落摘录": "3-5 段（带页码/章节定位）",
+          "核心洞察": "3-5 条"
+        },
+        "format_constraint": "Markdown，标题层级不超过 3 级"
+      },
+      "must_check": [
+        "意象清单是否足够具体（不是'痛苦''希望'这种抽象词）",
+        "摘录是否带原文定位（页码或章节）",
+        "洞察是否超越故事情节（达到'思想史'层级）"
+      ],
+      "yield_stop": "完成后必须立即 Stop，把上述 7 个字段填入后回传主理人"
+    },
+    {
+      "phase_id": 2,
+      "phase_name": "结构设计（5 次拍板）",
+      "owner_agent_id": "architect",
+      "owner_display_name": "布书",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 1 品墨的全部产物（特别是'关键意象清单'和'核心洞察'）"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "主标题候选": "5-8 个（化用原书意象）",
+          "核心感点候选": "3-5 个",
+          "分论点候选": "5-8 个",
+          "群像维度候选": "3-6 组",
+          "群像人物候选": "5-10 个",
+          "故事回眸维度候选": "4 个（时间+地点/章节/情节/混合）",
+          "5 次拍板记录": "用户每次选了什么 + 理由"
+        },
+        "format_constraint": "5 段式骨架（引子/故事回眸/群像/深入剖析/收束）+ 给理书的施工说明"
+      },
+      "must_check": [
+        "主标题是否化用原书意象（不直白）",
+        "5 个清单是否每个都给用户拍板（不能跳过）",
+        "骨架是否与品墨的'核心洞察'对齐"
+      ],
+      "yield_stop": "完成 5 次拍板后必须立即 Stop，输出'完整骨架 + 5 次拍板记录'"
+    },
+    {
+      "phase_id": 3,
+      "phase_name": "结构化输出（撰写完整笔记）",
+      "owner_agent_id": "notes-architect",
+      "owner_display_name": "理书",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 2 布书的'完整骨架 + 5 次拍板记录'"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "完整读后感": "按 5 段式模板撰写",
+          "加粗金句": "5-10 句（每分论点至少 1 句）",
+          "引用融入叙事": "不单独摘抄，融入段落中（用 **加粗** 标注）",
+          "段名风格": "散文式（如'棉袄口袋里的纸条'而非'引子'）",
+          "公众号适配": "段落长度适合移动端阅读"
+        },
+        "format_constraint": "Markdown，4000-6000 字"
+      },
+      "must_check": [
+        "是否严格按布书的骨架撰写（不擅自加段/减段）",
+        "金句是否加粗",
+        "引用是否融入叙事而非单独罗列",
+        "故事回眸与深入剖析是否无情节重复",
+        "🆕 v1.6.6：理书不自评，不打分，不写评语（评分是评墨的职责）"
+      ],
+      "yield_stop": "完成初稿后必须立即 Stop，回传主理人（**不包含自评**）"
+    },
+    {
+      "phase_id": 4,
+      "phase_name": "终审校准",
+      "owner_agent_id": "proofreader",
+      "owner_display_name": "点墨",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 3 理书的完整笔记初稿 + Phase 1 品墨的精华段落摘录（用于原文对照）"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "原文逐字对照表": "所有引用 vs 原文是否一致",
+          "错别字清单": "位置 + 错误 + 建议改 + 严重度",
+          "9 项分项审校": "原文一致性/错别字/标点/标题化用/结构/重复/金句/语言/段间通顺",
+          "严重度分级": "P0（必改）/ P1（建议改）/ P2（可改）"
+        },
+        "format_constraint": "Markdown 审校报告 + 改后版本"
+      },
+      "must_check": [
+        "引用是否与原文一字不差",
+        "错别字是否覆盖 12 组高频易错字",
+        "重复检查：故事回眸的情节在深入剖析是否被复述",
+        "标题化用是否合本表意"
+      ],
+      "yield_stop": "完成审校后必须立即 Stop；不通过则回退到 Phase 3 理书修订",
+      "loop_with_phase_3_v1.6.6": "点墨审校不通过 → 回到 Phase 3 理书修订 → 再回到 Phase 4 点墨审校（循环直到无 P0）",
+      "loop_with_phase_3_v1.6.7_mandatory": "理书修改后必须走完整循环：Phase 3 理书（修改）→ Phase 4 点墨（再审校）→ Phase 5 评墨（再评分）。任何跳节点墨或评墨的路径 = 流程作废。"
+    },
+    {
+      "phase_id": 5,
+      "phase_name": "综合评分",
+      "owner_agent_id": "critic",
+      "owner_display_name": "评墨",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 4 通过审校的笔记终稿"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "7 维度详细评分": "标题艺术 10 / 故事回眸 15 / 群像段 10 / 深入剖析 30 / 金句与引用 15 / 收束与回环 10 / 语言与文笔 10 / 🆕 三境试读 10（v1.5.3）= 100 分",
+          "综合总分": "0-100（90+ 合格 / 95+ 卓越）",
+          "3 亮点": "具体到段",
+          "3 问题": "具体到段",
+          "3 改进建议": "可落地",
+          "标杆对照": "对照'卓越'读后感的差距",
+          "🆕 P0/P1 改进建议清单（v1.6.6）": "P0 必改触发循环 / P1 ≥3 个建议触发 / P2 不触发"
+        },
+        "format_constraint": "Markdown 评分报告"
+      },
+      "must_check": [
+        "评分是否有具体段落引用支撑（不是凭感觉）",
+        "3 改进建议是否可落地",
+        "是否给到用户拍板（合格/不合格）",
+        "🆕 P0/P1 改进建议是否分类清晰（v1.6.6）"
+      ],
+      "yield_stop": "完成评分后必须立即 Stop；输出 P0/P1 改进建议触发用户拍板（v1.6.6）",
+      "loop_back_v1.6.6": "有 P0 → 必触发修改循环回到 Phase 3；有 P1（≥3 个）→ 建议触发；无 P0/P1 → 准予发布",
+      "loop_back_v1.6.7_mandatory": "任何回到 Phase 3 的循环都强制走完：Phase 3 理书 → Phase 4 点墨（再审校）→ Phase 5 评墨（再评分）。禁止跳节点墨，禁止跳过评墨。",
+    },
+    {
+      "phase_id": 6,
+      "phase_name": "最终汇编",
+      "owner_agent_id": "literary-reading-team-team-lead",
+      "owner_display_name": "顾全局（主理人）",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 1-5 全部产物"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "完整笔记": "Phase 3 终稿",
+          "骨架说明": "Phase 2 骨架 + 5 次拍板记录",
+          "审校报告": "Phase 4 点墨报告",
+          "评分报告": "Phase 5 评墨报告",
+          "公众号发布选项": "是否发布到公众号"
+        },
+        "format_constraint": "Markdown 最终报告"
+      },
+      "must_check": [
+        "是否包含全部 5 份产物",
+        "是否回环照应（引子问题 → 收束回答）",
+        "是否触发了 Phase 7 自省"
+      ],
+      "yield_stop": "完成汇编后必须立即 Stop，触发 Phase 7 自省"
+    },
+    {
+      "phase_id": 7,
+      "phase_name": "流程自省",
+      "owner_agent_id": "reflector",
+      "owner_display_name": "自省",
+      "input": {
+        "user_provides": null,
+        "depends_on": "Phase 1-6 全部产出 + 主理人的流程元数据"
+      },
+      "output_artifact": {
+        "artifact_format": {
+          "流程元数据表": "Phase 数/拍板次数/耗时/P0 数/评分/满意度",
+          "6 维度审计结果": "每个 Phase 的优缺点",
+          "4 大类问题清单": "流程卡点/产出质量/流程效率/方法论",
+          "优化建议清单": "按 P0/P1/P2 排序",
+          "影响评估": "每个建议的正面/负面影响",
+          "用户拍板结果": "用户决定哪些优化要实施"
+        },
+        "format_constraint": "Markdown 自省报告"
+      },
+      "must_check": [
+        "是否审计了 6 个 Phase",
+        "优化建议是否给出影响评估",
+        "是否只反思不修改（修改权交给用户拍板）"
+      ],
+      "yield_stop": "完成自省后必须立即 Stop；用户拍板后再由主理人触发相应 Agent 升级"
+    }
+  ],
+  "phase_dependency_graph": {
+    "1": [],
+    "2": ["1"],
+    "3": ["2"],
+    "4": ["3", "1"],
+    "5": ["4"],
+    "6": ["1", "2", "3", "4", "5"],
+    "7": ["1", "2", "3", "4", "5", "6"]
+  },
+  "yield_stop_rules": {
+    "definition": "合卷呈文 = Agent 完成后立即停止工作，回传产物，不擅自进入下一 Phase",
+    "trigger": "每个 Phase 完成后",
+    "enforcement": "由主理人（顾全局）调度时强制；Agent 自身在系统提示中自觉遵守",
+    "exception": "用户明确说'一口气写完'时可放宽（但需用户明示）"
+  },
+  "user_decision_gates_v1.6.2": {
+    "definition": "用户拍板硬性清单 = 7 个不可跳过的环节，缺一不可",
+    "gates": [
+      { "step": 1, "phase": 2, "name": "主标题拍板", "candidate_count": "8-12", "user_action": "亲自选 1 个", "skip_consequence": "流程作废" },
+      { "step": 2, "phase": 2, "name": "卷首三试", "candidate_count": "5", "user_action": "亲自选 1 个", "skip_consequence": "流程作废" },
+      { "step": 3, "phase": 2, "name": "核心感点", "candidate_count": "6-10", "user_action": "亲自选 1 个", "skip_consequence": "流程作废" },
+      { "step": 4, "phase": 2, "name": "分论点", "candidate_count": "10-15", "user_action": "亲自选 3-6 个", "skip_consequence": "流程作废" },
+      { "step": 5, "phase": 2, "name": "群像维度", "candidate_count": "8-15", "user_action": "亲自选 2-3 组", "skip_consequence": "流程作废" },
+      { "step": 6, "phase": 2, "name": "群像人物", "candidate_count": "10-20", "user_action": "亲自选 3-5 个", "skip_consequence": "流程作废" },
+      { "step": 7, "phase": 2, "name": "60 秒大纲确认门", "candidate_count": "4 选项", "user_action": "60 秒内拍板", "skip_consequence": "默认通过" }
+    ],
+    "absolute_rule": "任何 AI（包括布书/理书/顾全局）若跳过上述任何一步 = 流程作废，必须从缺的那个环节重做",
+    "rollback_mechanism": "如果在 Phase 3-7 任何阶段发现前面有跳过，必须回退到第一个跳过的环节，重做"
+  }
+}

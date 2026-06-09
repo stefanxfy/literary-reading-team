@@ -1,0 +1,106 @@
+{
+  "name": "literary-reading-team",
+  "version": "1.6.8",
+  "description": "读书领读专家团 7 位专家。v1.6.8 拍板方式改表格：①去掉'3 阈值'规则——只要有修改建议就触发用户拍板 ②不用 AskUserQuestion 弹窗——用 Markdown 表格列出 P0/P1/P2，用户文字回复'采纳 P0-1+P1-2'即可。与前 6 次拍板的文字列表保持一致。",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "support@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/literary-reading-team-team-lead.md",
+    "./agents/literary-analyst.md",
+    "./agents/architect.md",
+    "./agents/notes-architect.md",
+    "./agents/proofreader.md",
+    "./agents/critic.md",
+    "./agents/reflector.md"
+  ],
+
+  "expertType": "team",
+  "agentName": "literary-reading-team-team-lead",
+  "teamInfo": {
+    "leadAgent": "literary-reading-team-team-lead",
+    "memberAgents": ["literary-analyst", "architect", "notes-architect", "proofreader", "critic", "reflector"]
+  },
+
+  "displayName": {
+    "en": "Literary Reading Expert Team",
+    "zh": "读书领读专家团"
+  },
+  "profession": {
+    "en": "Literary Reading Expert Team",
+    "zh": "读书领读专家团"
+  },
+  "displayDescription": {
+    "en": "7-member team. v1.6.8: revise uses table list (not popup).",
+    "zh": "7 位专家 精读+设计+笔记+审校+评分+自省+发布 v1.6.8 拍板用表格（不用弹窗）"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我精读《书名》，写一篇完整的读后感",
+    "en": "Help me do a deep reading of [book name] and write a comprehensive reading note"
+  },
+  "plugin": "literary-reading-team",
+  "tags": [
+    { "en": "Literary Deep Reading", "zh": "文学精读" },
+    { "en": "Social Currency", "zh": "社交货币" },
+    { "en": "Workflow Reflection", "zh": "流程自省" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me do a deep reading of [book name] and write a comprehensive reading note", "zh": "帮我精读《书名》，写一篇完整的读后感" },
+    { "en": "First design the outline (6 rounds of user selection, with 卷首三试)", "zh": "先帮我设计读后感大纲（6 次让用户拍板，含卷首三试）" },
+    { "en": "After full workflow, reflect and propose optimizations", "zh": "完整工作流结束后自省一下，提优化建议" }
+  ],
+  "members": [
+    {
+      "id": "literary-reading-team-team-lead",
+      "displayName": { "en": "Gu Quanju", "zh": "顾全局" },
+      "profession": { "en": "Reading Coordinator", "zh": "阅读统筹官" },
+      "avatar": "avatars/literary-reading-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "literary-analyst",
+      "displayName": { "en": "Pin Mo", "zh": "品墨" },
+      "profession": { "en": "Literary Analyst", "zh": "精读分析师" },
+      "avatar": "avatars/literary-analyst.png",
+      "role": "member"
+    },
+    {
+      "id": "architect",
+      "displayName": { "en": "Bu Shu", "zh": "布书" },
+      "profession": { "en": "Reading Notes Architect", "zh": "读后感结构设计师" },
+      "avatar": "avatars/architect.png",
+      "role": "member"
+    },
+    {
+      "id": "notes-architect",
+      "displayName": { "en": "Li Shu", "zh": "理书" },
+      "profession": { "en": "Notes Architect", "zh": "笔记架构师" },
+      "avatar": "avatars/notes-architect.png",
+      "role": "member"
+    },
+    {
+      "id": "proofreader",
+      "displayName": { "en": "Dian Mo", "zh": "点墨" },
+      "profession": { "en": "Reading Notes Proofreader", "zh": "读后感审校官" },
+      "avatar": "avatars/proofreader.png",
+      "role": "member"
+    },
+    {
+      "id": "critic",
+      "displayName": { "en": "Pan Mo", "zh": "评墨" },
+      "profession": { "en": "Literary Critic", "zh": "文学评论官" },
+      "avatar": "avatars/critic.png",
+      "role": "member"
+    },
+    {
+      "id": "reflector",
+      "displayName": { "en": "Zi Xing", "zh": "自省" },
+      "profession": { "en": "Workflow Reflector and Optimizer", "zh": "流程自省与优化官" },
+      "avatar": "avatars/reflector.png",
+      "role": "member"
+    }
+  ]
+}
